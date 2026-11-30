@@ -26,7 +26,7 @@
     "fromCollection"
   ],
   "dependencies": {
-    "dom-primitive-bindings": "^1.3.1",
+    "declarative-spec": "^1.6.1",
     "json-transformer-funcs-primitive": "^1.9.5"
   },
   "author": "KeshavSoft",
