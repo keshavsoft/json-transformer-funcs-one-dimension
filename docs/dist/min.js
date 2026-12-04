@@ -1,4 +1,4 @@
-// node_modules/json-transformer-funcs-primitive/src/v10/forAttributes/index.js
+// node_modules/json-transformer-funcs-primitive/src/v12/forAttributes/index.js
 var e = (e) => typeof e == "object" && !!e && !Array.isArray(e), t = (t, n) => {
 	if (!e(t)) return;
 	let r = {};
@@ -8,18 +8,22 @@ var e = (e) => typeof e == "object" && !!e && !Array.isArray(e), t = (t, n) => {
 	let n = structuredClone(e);
 	if (Array.isArray(n)) return n.map((e) => c(t, e));
 }, r = (e, t, n) => {
-	if (e === "${agg:count}" && "rowData" in t) {
-		if (Array.isArray(t?.rowData)) return t?.rowData.length;
-	} else if (e === "${rowValue}" && "rowData" in t) return t?.rowData;
-	else return e.replace(/\$\{(\w+)\}/g, (e, n) => t[n] === void 0 ? e : t[n]);
-}, i = (e, t) => r(e, t), a = (e, t, n) => {
-	if (n && console.log("inElement : ", e), n && console.log("inTemplate : ", t), t == null) throw TypeError("inTemplate is required");
+	n && console.log("inStringTemplate, inElement : ", e, t);
+	let r = typeof t == "object" && !!t && "rowData" in t;
+	if (e === "${agg:count}" && r) return Array.isArray(t.rowData) ? t.rowData.length : void 0;
+	if (e === "${rowValue}") {
+		if (r) return t.rowData;
+		if (typeof t == "string") return t;
+	}
+	return e.replace(/\$\{(\w+)\}/g, (e, n) => t[n] === void 0 ? e : t[n]);
+}, i = (e, t, n) => r(e, t, n), a = (e, t, n) => {
+	if (n && console.log("inElement : ", e), n && console.log("inTemplate : ", t, typeof e), t == null) throw TypeError("inTemplate is required");
 	if (typeof t != "object" && typeof t != "string") throw TypeError("inTemplate must be an object or string");
-	if (!e || typeof e != "object" || Array.isArray(e)) throw TypeError("inElement must be an object");
+	if (e === null || typeof e != "object" && typeof e != "string" || Array.isArray(e)) throw TypeError("inElement must be an object or string");
 	return !0;
 }, o = {
 	name: "json-transformer-funcs-primitive",
-	version: "1.9.1"
+	version: "1.11.1"
 }, s = (e) => {
 	typeof globalThis < "u" && e && (globalThis.ks ??= {}, globalThis.ks.transformer ??= {}, globalThis.ks.transformer.funcs ??= {}, globalThis.ks.transformer.funcs.primitive = {
 		meta: o,
@@ -27,17 +31,16 @@ var e = (e) => typeof e == "object" && !!e && !Array.isArray(e), t = (t, n) => {
 	});
 }, c = (e, o, s) => {
 	let c = e, l = o;
-	a(c, l, s);
+	s && console.log("localElement, localTemplate : ", c, l), a(c, l, s);
 	let u = structuredClone(l);
-	return typeof u == "string" ? r(u, c) : (typeof u != "object" || !u || ("textContent" in u && (u.textContent = i(u?.textContent, c)), "attributes" in u && (u.attributes = t(u?.attributes, c)), "children" in u && (u.children = n(u?.children, c))), u);
+	return typeof u == "string" ? r(u, c) : (typeof u != "object" || !u || ("textContent" in u && (u.textContent = i(u?.textContent, c, s)), "attributes" in u && (u.attributes = t(u?.attributes, c)), "children" in u && (u.children = n(u?.children, c))), u);
 };
 s(c);
-// src/v10/guard/index.js
-var l = (e, t) => {
-	if (!Array.isArray(e)) throw TypeError("inSource must be an Array");
+// src/v11/guard/index.js
+var l = (e, t, n) => {
+	if (n && (console.log("inSource : ", e), console.log("inTemplate : ", t)), !Array.isArray(e)) throw TypeError("inSource must be an Array");
 	if (e.length === 0) throw Error("inSource cannot be empty");
-	for (let t = 0; t < e.length; t++) if (!e[t] || typeof e[t] != "object") throw TypeError(`inSource[${t}] must be an object`);
-	if (!t || typeof t != "object" && typeof t != "string") throw TypeError("inTemplate must be an object or string");
+	if (!t || typeof t != "object" && typeof t != "string" && Array.isArray(inElement)) throw TypeError("inTemplate must be an object or string");
 	return !0;
 }, u = {
 	name: "json-transformer-funcs-one-dimension",
@@ -2257,10 +2260,10 @@ var l = (e, t) => {
 	});
 }, h = f;
 m(f);
-// src/v10/index.js
-var g = (e, t) => {
-	let n = e, r = t;
-	return l(n, r), n.map((e) => c(e, r));
+// src/v11/index.js
+var g = (e, t, n) => {
+	let r = e, i = t;
+	return l(r, i, n), r.map((e) => c(e, i, n));
 }, _ = (e, t) => {
 	let n = e;
 	return l(n, t), n.map((e) => c(e, e[t]));

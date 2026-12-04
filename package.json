@@ -1,6 +1,6 @@
 {
   "name": "json-transformer-funcs-one-dimension",
-  "version": "1.10.1",
+  "version": "1.11.1",
   "description": "One-dimensional linear collection template mapper for json-transformer-funcs",
   "main": "./src/index.js",
   "module": "./src/index.js",
@@ -30,7 +30,7 @@
   ],
   "dependencies": {
     "declarative-spec": "^1.8.1",
-    "json-transformer-funcs-primitive": "^1.9.5"
+    "json-transformer-funcs-primitive": "^1.12.1"
   },
   "author": "KeshavSoft",
   "license": "MIT",
