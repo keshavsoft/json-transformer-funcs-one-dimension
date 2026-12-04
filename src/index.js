@@ -1,2 +1,3 @@
-export * from "./v9/index.js";
-export { default, loopWithIndividualTemplate, individualTemplateKey } from "./v9/index.js";
+export * from "./v10/index.js";
+
+export { default, loopWithIndividualTemplate, individualTemplateKey } from "./v10/index.js";
