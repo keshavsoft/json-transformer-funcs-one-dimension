@@ -1,0 +1,36 @@
+html,
+body {
+    min-height: 100%;
+    background: #f5f7fb;
+}
+
+.editor-card {
+    overflow: hidden;
+    border: 1px solid #dce2ea;
+    border-radius: 0.5rem;
+    background: #fff;
+}
+
+.editor-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 42px;
+    padding: 0.6rem 0.85rem;
+    border-bottom: 1px solid #e7ebf0;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.editor-host {
+    width: 100%;
+    height: min(68vh, 650px);
+    min-height: 360px;
+}
+
+@media (max-width: 1199.98px) {
+    .editor-host {
+        height: 48vh;
+        min-height: 320px;
+    }
+}

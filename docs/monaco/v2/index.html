@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Monaco Editor Base · V4</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="./styles/index.css" rel="stylesheet">
+</head>
+
+<body>
+    <main class="container-fluid p-3">
+
+        <div class="row g-3">
+            <div class="col">
+                <div id="rakaEditorId" class="editor-host" aria-label="Columns JSON editor"></div>
+
+            </div>
+            <div class="col">
+                <div class="row">
+                    <div class="col">
+                        <button id="commonTemplateButtonId">commonTemplate</button>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col">
+                        <div class="editor-card">
+                            <div class="editor-heading">
+                                <span>data</span>
+                                <span class="text-secondary small">json</span>
+                            </div>
+                            <div id="specEditorId" class="editor-host" aria-label="Columns JSON editor"></div>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+            <div class="col">
+                <div id="pokaEditorId" class="editor-host" aria-label="Columns JSON editor"></div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        window.require = {
+            paths: {
+                vs: 'https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs'
+            }
+        };
+        window.MonacoEnvironment = {
+            getWorkerUrl: function () {
+                const workerMain = 'https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/base/worker/workerMain.js';
+                const workerSource = "self.MonacoEnvironment = { baseUrl: 'https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/' }; importScripts('" + workerMain + "');";
+                return 'data:text/javascript;charset=utf-8,' + encodeURIComponent(workerSource);
+            }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/loader.js"></script>
+
+    <script type="module" src="https://keshavsoft.github.io/dom-primitive-bindings/dist/v8/min.js"></script>
+
+    <script type="module"
+        src="https://keshavsoft.github.io/json-transformer-funcs-one-dimension/dist/v11/min.js"></script>
+
+    <script type="module" src="./js/index.js"></script>
+</body>
+
+</html>
