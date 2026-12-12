@@ -1,0 +1,7 @@
+[
+  {
+    "event": "click",
+    "selector": "#commonTemplateButtonId",
+    "action": "commonTemplateButtonButtonClickFunc"
+  }
+]
